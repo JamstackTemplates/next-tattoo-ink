@@ -3,14 +3,14 @@ import { IdCardIcon, InkCapIcon } from '../../components/art/icons';
 import { DepositTicket } from '../../components/deposit-ticket';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { formatUsd } from '../../content/flash';
 import { policies, policyRules } from '../../content/policies';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Deposits & Policy',
-  description:
-    'Midnight Needle Tattoo deposit schedule, shop minimum, hourly and day rates, rescheduling rules, 18+ ID policy and studio FAQ.',
+  description: `${business.name} deposit schedule, shop minimum, hourly and day rates, rescheduling rules, 18+ ID policy and studio FAQ.`,
   alternates: { canonical: absoluteUrl('/deposits/') },
 };
 

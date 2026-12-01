@@ -7,6 +7,7 @@ import { FlashCard } from '../../../components/flash-card';
 import { PortfolioSpread } from '../../../components/portfolio-spread';
 import { SiteLink } from '../../../components/site-link';
 import { artistById, artists } from '../../../content/artists';
+import { business } from '../../../content/business';
 import { flashPieces } from '../../../content/flash';
 import { portfolioPieces } from '../../../content/portfolio';
 import { styleById } from '../../../content/styles';
@@ -27,7 +28,7 @@ export async function generateMetadata({
   const styleNames = artist.styles.map(s => styleById.get(s)?.name ?? s).join(', ');
   return {
     title: artist.name,
-    description: `${artist.name} (${artist.role}) at Midnight Needle Tattoo — ${styleNames}. ${artist.booksNote}.`,
+    description: `${artist.name} (${artist.role}) at ${business.name} — ${styleNames}. ${artist.booksNote}.`,
     alternates: { canonical: absoluteUrl(`/artists/${artist.id}/`) },
   };
 }

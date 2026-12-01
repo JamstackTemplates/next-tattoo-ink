@@ -9,6 +9,7 @@ import { MOTIF_IDS } from '../content/motifs.ts';
 import { buildPolicyRules, policies } from '../content/policies.ts';
 import { portfolioPieces } from '../content/portfolio.ts';
 import { styles } from '../content/styles.ts';
+import { splitHeadlineLines } from '../lib/headline.ts';
 import { route, routePathname } from '../lib/paths.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
@@ -31,14 +32,29 @@ test('business content has actionable required fields', () => {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.address.full.trim(), 'business.address.full: required');
-  assert.ok(business.address.directions.trim(), 'business.address.directions: required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.usefulToInclude.length >= 4, 'business.enquiries.usefulToInclude: include message guidance');
   for (const tip of business.enquiries.usefulToInclude) {
     assert.ok(tip.trim(), 'business.enquiries.usefulToInclude: empty tip');
   }
+});
+
+test('splitHeadlineLines handles multi-sentence, two-sentence and no-stop headlines', () => {
+  assert.deepEqual(splitHeadlineLines('Black ink. Steady hands. Open late.'), [
+    { text: 'Black ink.', tone: 'solid' },
+    { text: 'Steady hands.', tone: 'outline' },
+    { text: 'Open late.', tone: 'neon' },
+  ]);
+  assert.deepEqual(splitHeadlineLines('Bold lines. No shortcuts.'), [
+    { text: 'Bold lines.', tone: 'solid' },
+    { text: 'No shortcuts.', tone: 'neon' },
+  ]);
+  assert.deepEqual(splitHeadlineLines('Custom ink after dark'), [
+    { text: 'Custom ink', tone: 'solid' },
+    { text: 'after dark', tone: 'neon' },
+  ]);
+  assert.deepEqual(splitHeadlineLines('Stay sharp'), [{ text: 'Stay sharp', tone: 'neon' }]);
 });
 
 test('every collection has unique, URL-safe IDs', () => {
@@ -153,10 +169,11 @@ test('TattooParlor structured data derives from content and escapes closing scri
   assert.equal(schema['@type'], 'TattooParlor');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
+  assert.equal(schema.telephone, business.phone || undefined);
   assert.equal(schema.priceRange, '$$');
-  assert.equal(schema.address.streetAddress, business.address.street);
-  assert.equal(schema.openingHoursSpecification.length, 6); // Mon closed, Tue–Sun open
+  assert.equal(schema.address, business.address.full || undefined);
+  const openDays = business.hours.filter(entry => entry.opens && entry.closes).length;
+  assert.equal(schema.openingHoursSpecification?.length ?? 0, openDays);
   assert.equal(schema.employee.length, artists.length);
   for (const artist of artists) {
     const emp = schema.employee.find(e => e.name === artist.name);

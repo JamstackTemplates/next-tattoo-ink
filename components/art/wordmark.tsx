@@ -1,6 +1,6 @@
 /**
- * Midnight Needle wordmark: a ringed seal with a crescent moon run through by a
- * needle-dagger and one red drop, beside "Midnight Needle" in Pirata One.
+ * Studio wordmark: a ringed seal with a crescent moon run through by a
+ * needle-dagger and one red drop, beside the studio name in Pirata One.
  * Always sits on a black band.
  */
 export function WordmarkSeal({ className = 'h-10 w-10' }: { className?: string }) {

@@ -27,6 +27,8 @@ export function HoursTable({
     return () => clearInterval(timer);
   }, []);
 
+  if (hours.length === 0) return null;
+
   return (
     <table className={`w-full border-collapse font-label text-sm ${className}`}>
       <caption className="sr-only">Weekly studio opening hours</caption>

@@ -119,10 +119,12 @@ function HeroRoot({ children }: Children) {
 
       <div className="wrap relative grid grid-cols-1 items-center gap-4 pt-10 pb-14 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-12 lg:pt-6 lg:pb-20">
         <div className="relative z-10 lg:col-span-8">
-          <p className="inline-flex items-center gap-3 border border-wall-rule bg-wall/80 px-3 py-1.5 font-label text-[0.7rem] tracking-[0.18em] uppercase text-wall-ink">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-wall-accent shadow-[0_0_10px_2px_rgb(255_74_64/0.6)]" />
-            <OpenBadge hours={business.hours} />
-          </p>
+          {business.hours.length > 0 ? (
+            <p className="inline-flex items-center gap-3 border border-wall-rule bg-wall/80 px-3 py-1.5 font-label text-[0.7rem] tracking-[0.18em] uppercase text-wall-ink">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-wall-accent shadow-[0_0_10px_2px_rgb(255_74_64/0.6)]" />
+              <OpenBadge hours={business.hours} />
+            </p>
+          ) : null}
           {children}
         </div>
       </div>
@@ -382,47 +384,54 @@ export const BookingStepsSection = Object.assign(BookingStepsRoot, {
    ========================================================================== */
 
 function StudioLocationRoot({ children }: Children) {
+  const hasAddress = Boolean(business.address.full);
+  const hasHours = business.hours.length > 0;
+
   return (
     <section aria-labelledby="home-studio-heading" className="night-wall py-20 lg:py-28">
-      <div className="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className={`wrap grid grid-cols-1 items-start gap-12 ${hasAddress ? 'lg:grid-cols-12' : ''}`}>
+        <div className={hasAddress ? 'lg:col-span-5' : 'max-w-2xl'}>
           {children}
 
-          <div className="mt-10 border border-wall-rule p-5 sm:p-7">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-wall-rule pb-3">
-              <h3 className="font-display text-3xl text-wall-ink">Studio hours</h3>
-              <span className="font-label text-[0.7rem] tracking-[0.14em] uppercase text-wall-accent">
-                <OpenBadge hours={business.hours} />
-              </span>
+          {hasHours ? (
+            <div className="mt-10 border border-wall-rule p-5 sm:p-7">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-wall-rule pb-3">
+                <h3 className="font-display text-3xl text-wall-ink">Studio hours</h3>
+                <span className="font-label text-[0.7rem] tracking-[0.14em] uppercase text-wall-accent">
+                  <OpenBadge hours={business.hours} />
+                </span>
+              </div>
+              <HoursTable hours={business.hours} onDark />
+              <TimeZoneNote className="mt-2 font-label text-xs text-wall-muted" />
+              <p className="mt-5 border-l-2 border-wall-accent pl-4 font-label text-xs leading-relaxed text-wall-ink">
+                <strong className="tracking-[0.14em] uppercase">Walk-in flash:</strong> {business.walkInFlash}
+              </p>
             </div>
-            <HoursTable hours={business.hours} onDark />
-            <TimeZoneNote className="mt-2 font-label text-xs text-wall-muted" />
-            <p className="mt-5 border-l-2 border-wall-accent pl-4 font-label text-xs leading-relaxed text-wall-ink">
-              <strong className="tracking-[0.14em] uppercase">Walk-in flash:</strong> {business.walkInFlash}
-            </p>
-          </div>
+          ) : null}
         </div>
 
-        <div className="lg:col-span-7 lg:pt-4">
-          <div className="border border-wall-rule">
-            <GoogleMap
-              address={business.address.full}
-              title={`${business.name} map — ${business.address.full}`}
-              className="[&_iframe]:min-h-[30rem]"
-            />
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-wall-rule px-4 py-3">
-              <p className="font-label text-xs tracking-wide text-wall-muted">{business.address.full}</p>
-              <a
-                href={mapDirectionsUrl(business.address.full)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link-wall font-cond text-sm tracking-[0.14em] uppercase"
-              >
-                Open directions in Google Maps →
-              </a>
+        {hasAddress ? (
+          <div className="lg:col-span-7 lg:pt-4">
+            <div className="border border-wall-rule">
+              <GoogleMap
+                address={business.address.full}
+                title={`${business.name} map — ${business.address.full}`}
+                className="[&_iframe]:min-h-[30rem]"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-wall-rule px-4 py-3">
+                <p className="font-label text-xs tracking-wide text-wall-muted">{business.address.full}</p>
+                <a
+                  href={mapDirectionsUrl(business.address.full)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link-wall font-cond text-sm tracking-[0.14em] uppercase"
+                >
+                  Open directions in Google Maps →
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </section>
   );

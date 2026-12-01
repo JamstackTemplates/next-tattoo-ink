@@ -9,6 +9,7 @@ import {
   StyleSamplerSection,
 } from '../components/home-sections';
 import { business } from '../content/business';
+import { splitHeadlineLines } from '../lib/headline';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
@@ -21,14 +22,13 @@ export default function HomePage() {
     <>
       <Hero>
         <Hero.Heading>
-          <Hero.Line>Black ink.</Hero.Line>
-          <Hero.Line tone="outline">Steady hands.</Hero.Line>
-          <Hero.Line tone="neon">Open late.</Hero.Line>
+          {splitHeadlineLines(business.tagline).map((line, index) => (
+            <Hero.Line key={index} tone={line.tone}>
+              {line.text}
+            </Hero.Line>
+          ))}
         </Hero.Heading>
-        <Hero.Intro>
-          Four artists, one long wall of flash, and a studio that keeps the lamps on until ten on
-          weekends. Pick a piece off the wall or bring us an idea worth drawing.
-        </Hero.Intro>
+        <Hero.Intro>{business.introduction}</Hero.Intro>
         <Hero.Actions primary="Send a booking enquiry" secondary="See the flash wall" />
       </Hero>
 
@@ -97,14 +97,22 @@ export default function HomePage() {
 
       <StudioLocationSection>
         <StudioLocationSection.Details eyebrow="Capitol Hill · Seattle" heading="Find the studio">
-          <p className="font-cond text-2xl leading-snug tracking-[0.06em] text-wall-ink uppercase sm:text-3xl">{business.address.full}</p>
-          <p className="text-wall-ink">{business.address.landmark}</p>
-          <p>{business.address.directions}</p>
+          {business.address.full ? (
+            <p className="font-cond text-2xl leading-snug tracking-[0.06em] text-wall-ink uppercase sm:text-3xl">
+              {business.address.full}
+            </p>
+          ) : null}
+          {business.address.landmark ? <p className="text-wall-ink">{business.address.landmark}</p> : null}
+          {business.address.directions ? <p>{business.address.directions}</p> : null}
           <p className="pt-3 font-label text-sm">
-            <a className="text-link-wall" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
-              {business.phone}
-            </a>
-            {' · '}
+            {business.phone ? (
+              <>
+                <a className="text-link-wall" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+                  {business.phone}
+                </a>
+                {' · '}
+              </>
+            ) : null}
             <a className="text-link-wall wrap-anywhere" href={`mailto:${business.email}`}>
               {business.email}
             </a>

@@ -21,11 +21,13 @@ export function SiteFooter() {
           <SiteLink href="/" className="inline-block no-underline">
             <Wordmark />
           </SiteLink>
-          <p className="mt-6 font-sans text-sm leading-relaxed text-wall-muted">
-            {business.address.full}
-            <br />
-            {business.address.landmark}
-          </p>
+          {business.address.full || business.address.landmark ? (
+            <p className="mt-6 font-sans text-sm leading-relaxed text-wall-muted">
+              {business.address.full}
+              {business.address.full && business.address.landmark ? <br /> : null}
+              {business.address.landmark}
+            </p>
+          ) : null}
           <div className="mt-5 flex flex-col gap-1.5 font-label text-sm">
             <a className="text-link-wall wrap-anywhere" href={`mailto:${business.email}`}>
               {business.email}
@@ -43,18 +45,24 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-wall-ink pb-2">
             <h2 className="font-cond text-lg tracking-[0.18em] uppercase text-wall-ink">Studio hours</h2>
-            <span className="font-label text-[0.7rem] tracking-[0.12em] uppercase text-wall-accent">
-              <OpenBadge hours={business.hours} />
-            </span>
+            {business.hours.length > 0 ? (
+              <span className="font-label text-[0.7rem] tracking-[0.12em] uppercase text-wall-accent">
+                <OpenBadge hours={business.hours} />
+              </span>
+            ) : null}
           </div>
-          <dl className="mt-3 grid grid-cols-2 gap-x-6 font-label text-xs text-wall-muted">
-            {business.hours.map(entry => (
-              <div key={entry.day} className="flex justify-between gap-2 border-b border-wall-rule py-1.5">
-                <dt className="text-wall-ink">{entry.day.slice(0, 3)}</dt>
-                <dd className={entry.opens ? '' : 'text-wall-accent'}>{formatDayHours(entry)}</dd>
-              </div>
-            ))}
-          </dl>
+          {business.hours.length > 0 ? (
+            <dl className="mt-3 grid grid-cols-2 gap-x-6 font-label text-xs text-wall-muted">
+              {business.hours.map(entry => (
+                <div key={entry.day} className="flex justify-between gap-2 border-b border-wall-rule py-1.5">
+                  <dt className="text-wall-ink">{entry.day.slice(0, 3)}</dt>
+                  <dd className={entry.opens ? '' : 'text-wall-accent'}>{formatDayHours(entry)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="mt-3 font-label text-xs text-wall-muted">By appointment — enquire by email.</p>
+          )}
           <p className="mt-4 font-sans text-xs leading-relaxed text-wall-muted">{business.walkInFlash}</p>
         </div>
 

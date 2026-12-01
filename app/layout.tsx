@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — custom and flash tattooing on Capitol Hill, Seattle` }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — custom and flash tattooing` }],
   },
   twitter: {
     card: 'summary_large_image',

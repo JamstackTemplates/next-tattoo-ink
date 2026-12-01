@@ -1,3 +1,4 @@
+import { business } from '../content/business';
 import { formatUsd } from '../content/flash';
 import { policies, type Policies } from '../content/policies';
 import { TicketIcon } from './art/icons';
@@ -35,7 +36,7 @@ export function DepositTicket({ policy = policies }: { policy?: Policies }) {
         <div className="flex items-center gap-4">
           <TicketIcon className="h-8 w-8 text-wall-accent" />
           <div>
-            <p className="label text-wall-muted">Midnight Needle Tattoo · Claim ticket No. 0143</p>
+            <p className="label text-wall-muted">{business.name} · Claim ticket No. 0143</p>
             <h2 className="type-giant mt-1 text-4xl text-wall-ink sm:text-5xl">Deposit schedule</h2>
           </div>
         </div>

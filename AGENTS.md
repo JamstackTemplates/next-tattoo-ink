@@ -17,8 +17,10 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds Midnight Needle Tattoo's shared business details, address, hours and
-enquiry guidance. Structured studio collections live in `content/styles.ts`, `content/artists.ts`,
+`content/business.ts` holds the shared business details as top-level bindable literals (`headline`,
+`introduction`, `publicEmail`, `publicPhone`, `mapAddress`, `addressLandmark`, `addressDirections`,
+`openingSchedule`) alongside `studioName`/`studioDescription` from `site.config.json`, plus enquiry
+guidance. Structured studio collections live in `content/styles.ts`, `content/artists.ts`,
 `content/flash.ts`, `content/portfolio.ts`, `content/policies.ts`, `content/aftercare.ts` and
 `content/motifs.ts`. Bespoke SVG art lives in `components/art/` (`motifs.tsx`, `wordmark.tsx`,
 `ink-defs.tsx`, `icons.tsx`, `style-emblems.tsx`). The home hero photo is `public/hero.webp`

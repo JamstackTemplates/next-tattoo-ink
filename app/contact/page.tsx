@@ -121,7 +121,9 @@ function ContactDetailsCard() {
   return (
     <div className="border-t-2 border-rule pt-6">
       <p className="eyebrow text-muted">Direct desk</p>
-      <h2 className="type-giant mt-4 text-[clamp(2.2rem,3.6vw,3rem)] text-ink">Email, phone &amp; studio</h2>
+      <h2 className="type-giant mt-4 text-[clamp(2.2rem,3.6vw,3rem)] text-ink">
+        {business.phone ? 'Email, phone & studio' : 'Email & studio'}
+      </h2>
 
       <div className="mt-5 divide-y divide-rule-soft border-y border-rule-soft">
         <div className="py-4">
@@ -143,30 +145,36 @@ function ContactDetailsCard() {
           </div>
         ) : null}
 
-        <div className="py-4">
-          <p className="label flex items-center gap-1.5 text-muted">
-            <MapPinIcon className="h-3.5 w-3.5 text-primary-ink" />
-            <span>Address</span>
-          </p>
-          <p className="mt-1 font-sans text-sm font-semibold text-ink">{business.address.full}</p>
-          <p className="mt-1 font-sans text-sm text-muted">
-            {business.address.landmark} {business.address.directions}
-          </p>
-        </div>
-
-        <div className="py-4">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        {business.address.full ? (
+          <div className="py-4">
             <p className="label flex items-center gap-1.5 text-muted">
-              <ClockIcon className="h-3.5 w-3.5 text-primary-ink" />
-              <span>Hours</span>
+              <MapPinIcon className="h-3.5 w-3.5 text-primary-ink" />
+              <span>Address</span>
             </p>
-            <span className="label text-primary-ink">
-              <OpenBadge hours={business.hours} />
-            </span>
+            <p className="mt-1 font-sans text-sm font-semibold text-ink">{business.address.full}</p>
+            {business.address.landmark || business.address.directions ? (
+              <p className="mt-1 font-sans text-sm text-muted">
+                {[business.address.landmark, business.address.directions].filter(Boolean).join(' ')}
+              </p>
+            ) : null}
           </div>
-          <HoursTable hours={business.hours} />
-          <TimeZoneNote className="mt-2 font-label text-xs text-muted" />
-        </div>
+        ) : null}
+
+        {business.hours.length > 0 ? (
+          <div className="py-4">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="label flex items-center gap-1.5 text-muted">
+                <ClockIcon className="h-3.5 w-3.5 text-primary-ink" />
+                <span>Hours</span>
+              </p>
+              <span className="label text-primary-ink">
+                <OpenBadge hours={business.hours} />
+              </span>
+            </div>
+            <HoursTable hours={business.hours} />
+            <TimeZoneNote className="mt-2 font-label text-xs text-muted" />
+          </div>
+        ) : null}
       </div>
     </div>
   );

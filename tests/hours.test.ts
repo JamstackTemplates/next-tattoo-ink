@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { business } from '../content/business.ts';
-import { DAYS, NEUTRAL_HOURS_LABEL, openingLabel, validateHours } from '../lib/hours.ts';
+import { DAYS, NEUTRAL_HOURS_LABEL, openingLabel, parseOpeningHours, validateHours } from '../lib/hours.ts';
 
 const ZONE = 'America/Los_Angeles';
-const at = (isoUtc: string, zone = ZONE) => openingLabel(business.hours, zone, new Date(isoUtc));
+const fixtureHours = parseOpeningHours('Tu-Th 12:00–20:00; Fr-Sa 12:00–22:00; Su 12:00–18:00');
+const at = (isoUtc: string, zone = ZONE) => openingLabel(fixtureHours, zone, new Date(isoUtc));
 
-test('studio hours validate cleanly and include all seven weekdays with same-day intervals', () => {
-  assert.equal(business.hours.length, 7);
-  assert.doesNotThrow(() => validateHours(business.hours));
+test('configured studio hours form a valid schedule when supplied', () => {
+  if (business.hours.length > 0) {
+    assert.equal(business.hours.length, 7);
+    assert.doesNotThrow(() => validateHours(business.hours));
+  }
+  assert.deepEqual(parseOpeningHours(''), []);
 });
 
 test('Friday 21:59 open, Friday 22:00 closed, and Monday closed all day in America/Los_Angeles', () => {
@@ -45,22 +49,23 @@ test('March and November America/Los_Angeles DST transitions preserve local open
   assert.equal(at('2026-11-02T02:00:00Z'), 'Closed · opens Tuesday 12 pm');
 });
 
-test('missing or invalid time zones stay neutral', () => {
+test('missing, empty, or invalid schedules and time zones stay neutral', () => {
   assert.equal(at('2026-11-20T21:00:00Z', ''), NEUTRAL_HOURS_LABEL);
   assert.equal(at('2026-11-20T21:00:00Z', 'Mars/Base'), NEUTRAL_HOURS_LABEL);
+  assert.equal(openingLabel([], ZONE, new Date('2026-11-20T21:00:00Z')), NEUTRAL_HOURS_LABEL);
   assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC'), 'Closed · see studio hours');
 });
 
 test('invalid, incomplete, or overnight intervals name the weekday to fix', () => {
   for (const opens of ['24:00', '9:00', '22:00']) {
     assert.throws(
-      () => validateHours(business.hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
+      () => validateHours(fixtureHours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
       /Tuesday/,
     );
   }
-  assert.throws(() => validateHours(business.hours.slice(1)), /Monday/);
+  assert.throws(() => validateHours(fixtureHours.slice(1)), /Monday/);
   assert.throws(
-    () => validateHours(business.hours.map(x => (x.day === 'Friday' ? { ...x, closes: undefined } : x))),
+    () => validateHours(fixtureHours.map(x => (x.day === 'Friday' ? { ...x, closes: undefined } : x))),
     /Friday/,
   );
 });

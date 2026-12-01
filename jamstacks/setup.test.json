@@ -1,0 +1,28 @@
+{
+  "domain": "blackthorncrow.example",
+  "values": {
+    "name": "Blackthorn & Crow Ink",
+    "timeZone": "America/Toronto",
+    "description": "Blackthorn & Crow Ink — custom blackwork and hand-painted flash in Mile End, Montréal. Resident artists for bold pieces, fine line and weekend walk-ins.",
+    "headline": "Bold craft. Built to last forever.",
+    "introduction": "Custom tattooing and original flash sheets from our Mile End shop in Montréal. Bring a rough sketch for a bespoke session or choose a design right off the wall.",
+    "email": "bookings@blackthorncrow.example",
+    "phone": "+1 514 555 0182",
+    "address": {
+      "streetAddress": "88 Rue Laurier O",
+      "addressLocality": "Montréal",
+      "addressRegion": "QC",
+      "postalCode": "H2T 2N4",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "",
+      "tuesday": "",
+      "wednesday": "11:00–19:00",
+      "thursday": "11:00–19:00",
+      "friday": "11:00–21:00",
+      "saturday": "10:00–20:00",
+      "sunday": ""
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { studioName } from './business.ts';
 import type { MotifId } from './motifs.ts';
 import type { StyleId } from './styles.ts';
 
@@ -36,7 +37,7 @@ export const artists: readonly Artist[] = [
     books: 'open',
     booksNote: 'Taking custom work and flash',
     days: 'Tue–Sat',
-    bio: 'Rook opened Midnight Needle after a decade on the street-shop circuit and still paints a new flash sheet every month. Expect heavy lines, honest advice on placement and a strong opinion about swallows.',
+    bio: `Rook opened ${studioName} after a decade on the street-shop circuit and still paints a new flash sheet every month. Expect heavy lines, honest advice on placement and a strong opinion about swallows.`,
     signatureMotif: 'swallow',
   },
   {

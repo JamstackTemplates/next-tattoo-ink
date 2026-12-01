@@ -23,15 +23,8 @@ export function businessStructuredData() {
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
     priceRange: '$$',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.street,
-      addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+    ...(business.address.full ? { address: business.address.full } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     employee: artists.map(artist => {
       const artistUrl = absoluteUrl(`/artists/${artist.id}/`);
       return {

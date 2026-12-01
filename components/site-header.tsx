@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { DarkModeToggle } from 'jamstacks';
+import { business } from '../content/business';
 import { Wordmark } from './art/wordmark';
 import { SiteLink } from './site-link';
 
@@ -44,7 +45,7 @@ export function SiteHeader() {
 
       <div className="night-wall border-b border-wall-rule">
         <div className="wrap flex min-h-20 items-center justify-between gap-3 py-3">
-          <SiteLink href="/" className="shrink-0 no-underline" aria-label="Midnight Needle Tattoo — Home">
+          <SiteLink href="/" className="shrink-0 no-underline" aria-label={`${business.name} — Home`}>
             <Wordmark compact />
           </SiteLink>
 

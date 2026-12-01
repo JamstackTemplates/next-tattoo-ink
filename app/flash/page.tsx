@@ -8,8 +8,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Flash Wall',
-  description:
-    'Browse pinned wall flash from all four Midnight Needle Tattoo artists — prices, sizes, one-offs, repeatable sheets and walk-in flash hours.',
+  description: `Browse pinned wall flash from all four ${business.name} artists — prices, sizes, one-offs, repeatable sheets and walk-in flash hours.`,
   alternates: { canonical: absoluteUrl('/flash/') },
 };
 

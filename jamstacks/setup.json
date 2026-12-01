@@ -1,0 +1,451 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Main display heading on the homepage hero. Short sentences split onto styled lines."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your studio in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Opening hours",
+        "description": "Use 24-hour times such as 12:00–20:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–20:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–20:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–20:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–20:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–22:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–22:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–18:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/artists/page.tsx": "3e08c1f354573bd05b4963f6c7fc011807f4131d9b746ef473bbddf547b89ad1",
+    "app/flash/page.tsx": "8728420ad6e2fc0292fccf2233f0b2ea6af5efeeb9c728ac79d6730f9e7a1f0e",
+    "app/page.tsx": "b6b0e33667eb9bcf0459540dc8a1cdb0cf6cc687f84de796caecec8815170e8a",
+    "components/art/wordmark.tsx": "100d586b80918ceca0125aa96eb22a562585cb2a722b9bbf971f9b9012e48adc",
+    "components/site-footer.tsx": "a5f79dfcf2e94ca242390c6eccfdaa723f5b3922a1c559cc88945648502a02af",
+    "components/site-header.tsx": "ad3f2f484ee411c51583f4415bdaa4a47b1b9811c3d6c51003e473a1727eaa04",
+    "content/business.ts": "8cb48bb871b192316da8dcf981e3656c1b96feb1a6e4f00f15bcaf4c72755c80",
+    "site.config.json": "b6d56cdaa2b300a20cde118a31eb64e05146edf9f43375c50c078c3880c1c854"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Black ink. Steady hands. Open late.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Four artists, one long wall of flash, and a studio that keeps the lamps on until ten on weekends. Pick a piece off the wall or bring us an idea worth drawing.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"ink@midnightneedletattoo.com\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(206) 555-0143\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"1520 11th Ave, Seattle, WA 98122, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[A-Z]{2}) (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Tu-Th 12:00–20:00; Fr-Sa 12:00–22:00; Su 12:00–18:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu-Th (?<weekday>[^;]+); Fr-Sa (?<weekend>[^;]+); Su (?<sunday>[^;]+)",
+        "fields": {
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekend",
+          "saturday": "weekend",
+          "sunday": "sunday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/art/wordmark.tsx",
+      "find": "Midnight Needle",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/art/wordmark.tsx",
+      "find": "Tattoo · Seattle",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": "Tattoo · ",
+      "empty": "Custom & Flash"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "Midnight Needle",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " · Capitol Hill, Seattle",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": " · ",
+      "empty": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-header.tsx",
+      "find": "Capitol Hill · Seattle",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "empty": "Tattoo Studio"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Four stations · Capitol Hill",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": "Four stations · ",
+      "empty": "Four stations"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Capitol Hill · Seattle",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "empty": "Studio location"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/artists/page.tsx",
+      "find": "Four stools · Capitol Hill",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": "Four stools · ",
+      "empty": "Four stools"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/flash/page.tsx",
+      "find": "Hand-painted sheets · Seattle",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": "Hand-painted sheets · ",
+      "empty": "Hand-painted sheets"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Across from Cal Anderson Park, upstairs above the record shop.\"",
+      "replace": "\"\""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Two blocks north of the Capitol Hill Link light rail station. Look for the black door beside the record shop and head up the stairs.\"",
+      "replace": "\"\""
+    }
+  ]
+}

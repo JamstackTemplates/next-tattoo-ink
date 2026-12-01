@@ -1,25 +1,35 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+
+export const studioName = config.name;
+export const studioDescription = config.description;
+export const headline: string = "Black ink. Steady hands. Open late.";
+export const introduction: string =
+  "Four artists, one long wall of flash, and a studio that keeps the lamps on until ten on weekends. Pick a piece off the wall or bring us an idea worth drawing.";
+export const publicEmail = "ink@midnightneedletattoo.com";
+export const publicPhone: string = "(206) 555-0143";
+export const mapAddress: string = "1520 11th Ave, Seattle, WA 98122, US";
+export const addressLandmark: string = "Across from Cal Anderson Park, upstairs above the record shop.";
+export const addressDirections: string =
+  "Two blocks north of the Capitol Hill Link light rail station. Look for the black door beside the record shop and head up the stairs.";
+export const openingSchedule: string = "Tu-Th 12:00–20:00; Fr-Sa 12:00–22:00; Su 12:00–18:00";
+export const openingHours: readonly OpeningHours[] = parseOpeningHours(openingSchedule);
 
 export interface BusinessAddress {
-  /** Full formatted street address for display and maps. */
+  /** Full formatted street address for display and maps; blank hides the map and address block. */
   full: string;
-  street: string;
-  city: string;
-  region: string;
-  postalCode: string;
-  country: string;
-  /** Neighbourhood landmark hint shown next to the address. */
+  /** Optional neighbourhood landmark hint shown next to the address. */
   landmark: string;
-  /** Transit and entrance directions. */
+  /** Optional transit and entrance directions. */
   directions: string;
 }
 
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
+  /** Public display name; sourced from site.config.json's name. */
   name: string;
   /** Short headline for the home page and metadata. */
   tagline: string;
-  /** Plain-text introduction used by fallback metadata and schema. */
+  /** Plain-text introduction used on the homepage and by fallback metadata/schema. */
   introduction: string;
   /** Public contact address, never a private notification destination. */
   email: string;
@@ -27,7 +37,7 @@ export interface Business {
   phone: string;
   /** Physical studio location and directions. */
   address: BusinessAddress;
-  /** Weekly studio hours (seven weekdays, same-day intervals only). */
+  /** Weekly studio hours (seven weekdays, same-day intervals only; empty hides hours). */
   hours: readonly OpeningHours[];
   /** Walk-in flash schedule shown as static copy (not a live status). */
   walkInFlash: string;
@@ -43,32 +53,17 @@ export interface Business {
 }
 
 export const business: Business = {
-  name: 'Midnight Needle Tattoo',
-  tagline: 'Black ink. Steady hands. Open late.',
-  introduction:
-    'Four artists, one long wall of flash, and a studio that keeps the lamps on until ten on weekends. Pick a piece off the wall or bring us an idea worth drawing.',
-  email: 'ink@midnightneedletattoo.com',
-  phone: '(206) 555-0143',
+  name: studioName,
+  tagline: headline,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
   address: {
-    full: '1520 11th Ave, Seattle, WA 98122',
-    street: '1520 11th Ave',
-    city: 'Seattle',
-    region: 'WA',
-    postalCode: '98122',
-    country: 'US',
-    landmark: 'Across from Cal Anderson Park, upstairs above the record shop.',
-    directions:
-      'Two blocks north of the Capitol Hill Link light rail station. Look for the black door beside the record shop and head up the stairs.',
+    full: mapAddress,
+    landmark: addressLandmark,
+    directions: addressDirections,
   },
-  hours: [
-    { day: 'Monday' },
-    { day: 'Tuesday', opens: '12:00', closes: '20:00' },
-    { day: 'Wednesday', opens: '12:00', closes: '20:00' },
-    { day: 'Thursday', opens: '12:00', closes: '20:00' },
-    { day: 'Friday', opens: '12:00', closes: '22:00' },
-    { day: 'Saturday', opens: '12:00', closes: '22:00' },
-    { day: 'Sunday', opens: '12:00', closes: '18:00' },
-  ],
+  hours: openingHours,
   walkInFlash:
     'Walk-in flash runs Friday and Saturday, 2 pm–9 pm — first come, first served, repeatable and available wall flash only.',
   enquiries: {

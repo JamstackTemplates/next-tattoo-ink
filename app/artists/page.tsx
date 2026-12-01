@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { ArtistsWall } from '../../components/artists-wall';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Artists',
-  description:
-    'Meet the four tattoo artists at Midnight Needle Tattoo in Seattle — compare styles, studio days and current book status.',
+  description: `Meet the four tattoo artists at ${business.name} — compare styles, studio days and current book status.`,
   alternates: { canonical: absoluteUrl('/artists/') },
 };
 
